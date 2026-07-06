@@ -1,0 +1,10 @@
+true_label,compound_instruments,derived_instruments,elapsed_time,hierarchy,inclinometers,instrument_model,review_levels,settlement_polarity,status
+compound_instruments,9,0,0,0,0,0,0,0,0
+derived_instruments,0,7,0,0,0,0,0,0,0
+elapsed_time,0,0,7,0,0,0,1,0,0
+hierarchy,0,0,0,3,0,0,0,0,0
+inclinometers,0,0,0,0,5,0,0,0,0
+instrument_model,0,0,0,0,0,7,0,1,0
+review_levels,0,0,0,0,0,0,10,1,0
+settlement_polarity,0,3,0,0,1,2,0,8,0
+status,0,0,0,0,0,0,0,0,6

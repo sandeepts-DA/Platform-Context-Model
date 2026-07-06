@@ -1,0 +1,219 @@
+user_query,platform_context
+What is the largest change of the water level during last week?,instrument_model
+"Is the groundwater level rising, falling, or stable over the last week / month?",instrument_model
+Are there any monitoring points showing anomalously high ground water level change compared to nearby points?,instrument_model
+Has there been any sudden or unexpected change in groundwater level recently?,instrument_model
+How many instruments do not have ground water level monitoring data for last month?,status
+Has any piezometer exceeded or approached AAA levels?,review_levels
+"Which piezometers located at the site ""Crossover & Garage""?",hierarchy
+Which piezometers exceeded the AAA level during last month?,review_levels
+Was the lagest change of the water level rise or drop?,settlement_polarity
+Are there any piezometer without reading last month?,elapsed_time
+"What is the maximum crack width observed across the site, and at which location?",instrument_model
+"What is the maximum crack width observed across the site, and at which location?",hierarchy
+"Has there been any sudden increase in crack width recently? If yes, when did it start & how much?",instrument_model
+Has any crack monitoring point exceeded or approached the AAA levels?,review_levels
+"Has the crack width increased overall, remained constant, or shown reversal (closing)?",settlement_polarity
+Show current crack widths for all monitored cracks,instrument_model
+Show current crack widths for all monitored cracks,hierarchy
+Which 5 crack monitoring have the largest opening / increase in width right now?,instrument_model
+Show status of all monitoring points: which ones have no recent data for last week,elapsed_time
+Show status of all monitoring points: which ones have no recent data for last week,status
+What is the installation date and baseline reading status for CG-08?,instrument_model
+What is the current strain (microstrain) or stress (MPa) at each strain gauge location right now?,instrument_model
+What is the maximum strain/stress observed across all gauges?,instrument_model
+Are there any gauges showing unexpected or anomalous values?,instrument_model
+"Has there been any sudden change or jump in strain recently? When did it occur, and how much?",instrument_model
+Has any gauge exceeded or approached AAA levels?,review_levels
+What is the current strain reading on gauge SG-045 in Ramp?,instrument_model
+Show latest microstrain values for all strain gauges on Ramp,instrument_model
+Show latest microstrain values for all strain gauges on Ramp,hierarchy
+How has strain changed at location L5 since concreting was completed,instrument_model
+How has strain changed at location L5 since concreting was completed,hierarchy
+What was the maximum strain recorded at strut S-3 during the past week/last month?,instrument_model
+How many strain gauged did not record data during last week?,elapsed_time
+How many strain gauged did not record data during last week?,status
+List out the strain gauges showing tention and compresssion seperately,settlement_polarity
+What is the depth of maximum displacement at each inclinometer on site?,inclinometers
+What is the depth of maximum displacement at each inclinometer on site?,instrument_model
+Is the movement towards the excavation/slope (active side) or away from it?,settlement_polarity
+Is the movement towards the excavation/slope (active side) or away from it?,inclinometers
+How have inclinometer deflections changed since excavation started last Monday?,inclinometers
+How have inclinometer deflections changed since excavation started last Monday?,instrument_model
+Summarize maximum deflections at all inclinometers,inclinometers
+Summarize maximum deflections at all inclinometers,instrument_model
+Has any inclinometer exceeded or approached AAA levels?,review_levels
+Has any inclinometer exceeded or approached AAA levels?,inclinometers
+Which inclometer did not have data over last week?,inclinometers
+Which inclometer did not have data over last week?,elapsed_time
+Which inclometer did not have data over last week?,instrument_model
+Which inclometer did not have data over last week?,status
+Has any inclinometer exceeded Alarm level of total displacement? When and at what depth?,review_levels
+Has any inclinometer exceeded Alarm level of total displacement? When and at what depth?,inclinometers
+Has any inclinometer exceeded Alarm level of total displacement? When and at what depth?,instrument_model
+Show which inclinometers have no data in the last month since last reading?,inclinometers
+Show which inclinometers have no data in the last month since last reading?,elapsed_time
+Show which inclinometers have no data in the last month since last reading?,status
+What is the installation date and initial zero-reading date for 1493-INC-01?,instrument_model
+Was the deflection towrads the excavation or away from the excavation in inclinometer 1493-INC-01?,settlement_polarity
+Was the deflection towrads the excavation or away from the excavation in inclinometer 1493-INC-01?,inclinometers
+Was the deflection towrads the excavation or away from the excavation in inclinometer 1493-INC-01?,instrument_model
+"What are the current concentrations or index values for each parameter (e.g., As, Cd, Coliform, Cr, Cu, Fe, Hg, Zn, Mn, Ni, Pb, Se, SVOC, VOC) at each monitoring well/point?",instrument_model
+Is groundwater quality showing elevated metals?,instrument_model
+"Has there been any sudden spike in contaminants (e.g., heavy metals, coliform) recently? When and how much?",instrument_model
+What is the current load (in kN or tonnes) at each load cell right now,instrument_model
+"What is the maximum load observed across all load cells so far, and at which location/element?",instrument_model
+Has there been any sudden change or jump in load recently? When did it start & how much?,instrument_model
+Is the load stabilizing after key stages?,instrument_model
+Is any load cell currently exceeding AAA levels?,review_levels
+Give me the most recent 3 readings (with timestamps) for load cell Ra-CC-01-LC-02.,instrument_model
+Show which load cell have no data in the last month since last reading?,instrument_model
+Show which load cell have no data in the last month since last reading?,status
+Show latest readings for all load cells on Ramp,instrument_model
+Show latest readings for all load cells on Ramp,hierarchy
+"Compare load trends between adjacent load cells Ra-CC-01-LC-02, Ra-CC-02-LC-01 & Ra-CC-03-LC-01 over the past quarter",instrument_model
+What was the maximum load recorded on anyload cells last week?,instrument_model
+Which load load cell missing data as per the frequency of monitoring?,elapsed_time
+Which load load cell missing data as per the frequency of monitoring?,instrument_model
+What is the greatest settlement on site at the moment?,instrument_model
+Where is the maximum settlement on site?,instrument_model
+Where is the maximum settlement on site?,hierarchy
+What is the greatest settlement that has happened on site?,instrument_model
+Where has settlement been greatest on site?,instrument_model
+Where has settlement been greatest on site?,hierarchy
+What is the greatest settlement rate over past week?,instrument_model
+Where has settlement changed by more than 5mm over the past week?,instrument_model
+Where has settlement changed by more than 5mm over the past week?,hierarchy
+Any sudden settlements over the past week?,instrument_model
+In which areas on site are settlements increasing most rapidly?,settlement_polarity
+In which areas on site are settlements increasing most rapidly?,instrument_model
+In which areas on site are settlements increasing most rapidly?,hierarchy
+Has there been any sudden increase in settlement recently more than 5mm?,settlement_polarity
+Has there been any sudden increase in settlement recently more than 5mm?,instrument_model
+What is the current total settlement at levelling point 1270-TLP-01?,instrument_model
+Has any point exceeded 10 mm settlement since baseline?,instrument_model
+What is the settlement rate (mm/month) at 1270-TLP-01 this quarter?,instrument_model
+Which points show settlement > 5 mm since the previous survey?,instrument_model
+List points exceeding the alert and alarm level,review_levels
+List points exceeding the alert and alarm level,instrument_model
+Is any monitoring point currently exceeding AAA levels?,review_levels
+What was the maximum daily settlement rate in the past week across the site?,instrument_model
+List out the damaged levelling point during last month?,status
+"Any levelling point with no reading during last week, if yes, what is the reason?",instrument_model
+"Any levelling point with no reading during last week, if yes, what is the reason?",status
+Which levelling point missing data as per the frequency of monitoring?,elapsed_time
+What is the maximum differential observed so far?,instrument_model
+Has any monitoring location exceeded or approached AAA levels?,review_levels
+Has there been any sudden change or step increase in differential settlement recently? When and how much?,instrument_model
+Give me the most recent 3 differential settlement values (with timestamps) for 0007-LP,instrument_model
+What was the maximum differential settlement recorded in the last week,instrument_model
+Has the differential settlement exceeded AAA levels,review_levels
+Calculate the average rate of differential increase (mm/day) this month vs last month,instrument_model
+"Is the ground at specific depths settling, heaving or stable?",
+Does the settlement profile show uniform movement or concentrated zones?,
+"What is the total settlement observed across the profile, and at which depth/target?",
+Has there been any sudden change or step movement at a particular depth recently? When and how much?,
+How does settlement vary with depth?,
+What is the latest total surface settlement at extensometer ST-12-02-MPX-02,instrument_model
+are there any extensometer damaged during last month?,status
+List out the extensometer with no data as per the required frequency of monitoring?,elapsed_time
+Which extensometer record heaving?,settlement_polarity
+Which 5 extensometers show the largest total settlement or heaving?,settlement_polarity
+Which 5 extensometers show the largest total settlement or heaving?,instrument_model
+Where is the maximum settlement during last week?,instrument_model
+Where is the maximum settlement during last week?,hierarchy
+List points exceeding the alert and alarm level,review_levels
+Has any extensometer exceeded Alert and alarm level last week?,review_levels
+What is the current noise level at NB1 right now?,instrument_model
+Is the noise level exceeding any limit at the moment? Which station?,review_levels
+Is the noise level exceeding any limit at the moment? Which station?,hierarchy
+What was the peak noise level in the last hour/day/week?,instrument_model
+What are the noise trends over the last 24 hours / week / month at NB1?,instrument_model
+Compare noise levels this week vs. last week — any significant changes?,instrument_model
+What time of day typically shows the highest noise on site?,instrument_model
+Which monitoring station has the highest average noise this month?,instrument_model
+Which site has the highest average noise this month?,instrument_model
+Which site has the highest average noise this month?,hierarchy
+Has any monitoring station damaged during last month?,status
+List oit monitoring locations without data for last month,elapsed_time
+List oit monitoring locations without data for last month,hierarchy
+What is the current settlement and lateral movement at ST-09-01-OT-01 right now?,instrument_model
+Is any optical target exceeding its current limit / trigger level? Which one and by how much?,review_levels
+Is any optical target exceeding its current limit / trigger level? Which one and by how much?,instrument_model
+What is the maximum movement recorded today across all prisms?,instrument_model
+Compare settlement and lateral movement this week vs. last week — any significant increase?,instrument_model
+What is the larget movement recorded at site ST09 during last month?,instrument_model
+What is the larget movement recorded at site ST09 during last month?,hierarchy
+Any optical target damaged during last month?,status
+Which targets are currently exceeding the alert threshold?,review_levels
+Which targets are currently exceeding the alert threshold?,instrument_model
+Show me all targets with movement > 3 mm in the last week,instrument_model
+What is the direction & magnitude of latest movement for 0312-313-OT-01?,settlement_polarity
+What is the direction & magnitude of latest movement for 0312-313-OT-01?,instrument_model
+Compare average settlement of Site ST09 & Tunnel this month.,instrument_model
+Compare average settlement of Site ST09 & Tunnel this month.,hierarchy
+Which site have acceleration (increasing rate) of movement/settlement in the last 14 days?,instrument_model
+Which site have acceleration (increasing rate) of movement/settlement in the last 14 days?,hierarchy
+Which optical targets have not been measured in the last week?,elapsed_time
+Which optical targets have not been measured in the last week?,instrument_model
+Which optical targets have not been measured in the last week?,hierarchy
+Which optical targets have not been measured in the last week?,status
+What is the current angular distortion ratio for DS1 right now?,instrument_model
+Which structures or sections show the highest angular distortion at the moment?,instrument_model
+Which structures or sections show the highest angular distortion at the moment?,hierarchy
+Is any monitored point exceeding or approaching its angular distortion trigger level? Which one and what ratio?,review_levels
+Is any monitored point exceeding or approaching its angular distortion trigger level? Which one and what ratio?,instrument_model
+Show the latest angular distortion ratio values for all monitored buildings / utilities.,instrument_model
+Show the latest angular distortion ratio values for all monitored buildings / utilities.,status
+What is the maximum angular distortion recorded today / this week/this month?,instrument_model
+Has angular distortion been increasing during recent excavation / dewatering stages?,instrument_model
+Has angular distortion been increasing during recent excavation / dewatering stages?,hierarchy
+Plot angular distortion trends for multiple points on the same adjacent building / structure.,instrument_model
+Plot angular distortion trends for multiple points on the same adjacent building / structure.,hierarchy
+Has any point reached or exceeded the AAA levels?,review_levels
+List the top 5 points / structures with the worst angular distortion ratios right now.,instrument_model
+List the top 5 points / structures with the worst angular distortion ratios right now.,hierarchy
+What is the current total pressure (in kPa) at PC1 right now?,instrument_model
+Is any pressure cell showing values above or close to its trigger level at the moment? Which one?,review_levels
+Is any pressure cell showing values above or close to its trigger level at the moment? Which one?,instrument_model
+Is any pressure cell showing values above or close to its trigger level at the moment? Which one?,hierarchy
+"Show the latest reading for all earth pressure cells (e.g., on diaphragm wall, tunnel lining, or behind retaining wall).",instrument_model
+What is the maximum total stress recorded today / this week / this month across the site?,instrument_model
+Did total pressure spike during [specific date / stage ]?,instrument_model
+What is the current settlement reading at 3mPD for extensometer ID EXT-001?,instrument_model
+Show me the latest data for all levels in extensometer at site A,instrument_model
+What was the maximum settlement at depth 3mPD last week?,settlement_polarity
+What was the maximum settlement at depth 3mPD last week?,instrument_model
+Has there been any significant change in settlement at any level in the last week/last month?,instrument_model
+Which extensometer is showing the highest settlement rate across all sites?,instrument_model
+"What are the latest concentrations of Cd, Pb, As, Hg, and Zn at sampling point S-12?",instrument_model
+Show current heavy metal levels for all monitored locations in the area CP-03,instrument_model
+Show current heavy metal levels for all monitored locations in the area CP-03,hierarchy
+Has any metal exceeded the screening value at site CP-03?,review_levels
+Has any metal exceeded the screening value at site CP-03?,instrument_model
+Has any metal exceeded the screening value at site CP-03?,hierarchy
+Give me the most recent soil test results for arsenic and lead for all locations,instrument_model
+Plot the trend of Cd and Pb concentrations over the last 12 months at location L5,instrument_model
+What is the average monthly concentration of Zn in topsoil since monitoring began,instrument_model
+Show year-on-year change in As levels across all points,instrument_model
+"What are the latest concentrations of Cd, Pb, As, Hg, and Zn at monitoring station R-05?",instrument_model
+Show current levels of all monitored heavy metals in the all-site area,instrument_model
+Show current levels of all monitored heavy metals in the all-site area,hierarchy
+Give me the most recent results for iron (Fe) and selenium (Se) are CP-03,instrument_model
+Give me the most recent results for iron (Fe) and selenium (Se) are CP-03,hierarchy
+Plot the trend of Hg and Pb concentrations over the last 12 months at station NM-2-1,instrument_model
+Show year-on-year trends for Cd and Cr across all stations,instrument_model
+What is the current tilt angle at monitoring point 0031a-1-WCL-01_A at Tunnel?,instrument_model
+What is the current tilt angle at monitoring point 0031a-1-WCL-01_A at Tunnel?,hierarchy
+Show latest tilt readings for all points at Tunnel,instrument_model
+Show latest tilt readings for all points at Tunnel,hierarchy
+"Has any tilt point exceeded Alert and Alarm since baseline? If yes, list them",review_levels
+"Has any tilt point exceeded Alert and Alarm since baseline? If yes, list them",instrument_model
+Is there sudden change of tilting at any TM during last week/last month?,instrument_model
+What's the current vibration level (PPV) at monitoring point 2064-170046-VIBR-001?,instrument_model
+Show latest PPV readings for all sensors at Tunnel area,instrument_model
+Show latest PPV readings for all sensors at Tunnel area,hierarchy
+Any vibration spikes in the today/last week?,instrument_model
+What's the peak vibration from the last piling session near monitoring point 2064-170046-VIBR-001?,instrument_model
+Has PPV exceeded the alert level or alarm level at any point?,review_levels
+Has PPV exceeded the alert level or alarm level at any point?,instrument_model

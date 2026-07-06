@@ -1,0 +1,1110 @@
+{
+  "created_at_utc": "2026-07-06T07:10:50Z",
+  "dataset_csv": "../input_data/router_labeling_master_combined_v1.csv",
+  "output_dir": "../model/master_label_embedding_multitask_v1_relabel_settlement_2026_07_06",
+  "model_family": "vertex_embedding_plus_multitask_logistic_heads",
+  "embedding_backend": {
+    "model_name": "text-embedding-004",
+    "project_source": ".streamlit/secrets.toml:google_project_id",
+    "credentials_source": "google_credentials.json",
+    "input_text_column": "normalized_query",
+    "cache_file": "../model/cached_master_query_embeddings_vertex.pkl"
+  },
+  "training_input_columns": [
+    "user_query"
+  ],
+  "main_target": "platform_context_primary",
+  "aux_targets": [
+    "primary_intent",
+    "instrument_family",
+    "measurement_parameter",
+    "threshold_type",
+    "time_scope"
+  ],
+  "filtering": {
+    "exclude_needs_clarification": true,
+    "excluded_statuses": [
+      "pending_client_clarification"
+    ],
+    "drop_stats": {
+      "original_rows": 470,
+      "rows_after_main_filters": 469,
+      "rows_after_aux_target_filters": 469,
+      "dropped_for_aux_missing": 0
+    }
+  },
+  "dataset_summary": {
+    "filtered_rows": 469,
+    "num_main_classes": 9,
+    "main_class_counts": {
+      "compound_instruments": 50,
+      "derived_instruments": 50,
+      "elapsed_time": 53,
+      "hierarchy": 21,
+      "inclinometers": 43,
+      "instrument_model": 55,
+      "review_levels": 72,
+      "settlement_polarity": 84,
+      "status": 41
+    }
+  },
+  "split_metadata": {
+    "split_mode": "two_stage_grouped_random_search",
+    "split_seed": 42,
+    "requested_validation_size": 0.15,
+    "requested_test_size": 0.15,
+    "actual_train_rows": 327,
+    "actual_validation_rows": 71,
+    "actual_test_rows": 71,
+    "actual_train_fraction": 0.697228144989339,
+    "actual_validation_fraction": 0.1513859275053305,
+    "actual_test_fraction": 0.1513859275053305,
+    "test_split": {
+      "stage_name": "test_split",
+      "split_mode": "grouped_random_search",
+      "split_seed": 42,
+      "chosen_random_state": 121,
+      "search_trials": 300,
+      "requested_holdout_size": 0.15,
+      "requested_holdout_rows": 70,
+      "score": {
+        "missing_label_penalty": 0,
+        "per_label_deviation": 4,
+        "row_deviation": 1
+      },
+      "desired_holdout_counts": {
+        "settlement_polarity": 13,
+        "review_levels": 11,
+        "instrument_model": 8,
+        "elapsed_time": 8,
+        "compound_instruments": 8,
+        "derived_instruments": 8,
+        "inclinometers": 6,
+        "status": 6,
+        "hierarchy": 3
+      },
+      "group_overlap_between_splits": 0,
+      "unique_train_groups": 398,
+      "unique_holdout_groups": 71
+    },
+    "validation_split": {
+      "stage_name": "validation_split",
+      "split_mode": "grouped_random_search",
+      "split_seed": 1042,
+      "chosen_random_state": 1045,
+      "search_trials": 300,
+      "requested_holdout_size": 0.17647058823529413,
+      "requested_holdout_rows": 70,
+      "score": {
+        "missing_label_penalty": 0,
+        "per_label_deviation": 7,
+        "row_deviation": 1
+      },
+      "desired_holdout_counts": {
+        "settlement_polarity": 12,
+        "review_levels": 11,
+        "instrument_model": 8,
+        "elapsed_time": 8,
+        "derived_instruments": 8,
+        "compound_instruments": 7,
+        "inclinometers": 7,
+        "status": 6,
+        "hierarchy": 3
+      },
+      "group_overlap_between_splits": 0,
+      "unique_train_groups": 327,
+      "unique_holdout_groups": 71
+    },
+    "group_overlap": {
+      "train_vs_validation": 0,
+      "train_vs_test": 0,
+      "validation_vs_test": 0
+    }
+  },
+  "main_head": {
+    "best_trial": {
+      "trial_id": "T002",
+      "c_value": 0.5,
+      "accuracy": 0.8591549295774648,
+      "macro_f1": 0.8677331927331927,
+      "weighted_f1": 0.8579888421437717
+    },
+    "searched_c_values": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "class_balanced_loss": true,
+    "calibrated_confidence": true,
+    "validation_metrics": {
+      "accuracy": 0.8591549295774648,
+      "macro_f1": 0.8677331927331927,
+      "weighted_f1": 0.8579888421437717
+    },
+    "test_metrics": {
+      "accuracy": 0.8732394366197183,
+      "macro_f1": 0.8961378490790255,
+      "weighted_f1": 0.8689914890411992
+    }
+  },
+  "aux_heads": {
+    "c_value": 1.0,
+    "class_balanced_loss": true,
+    "validation_metrics": {
+      "primary_intent": {
+        "accuracy": 0.8450704225352113,
+        "macro_f1": 0.7824175824175824,
+        "weighted_f1": 0.8372233400402415,
+        "classification_report": {
+          "I01_LIMIT_COMPLIANCE": {
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1-score": 0.8571428571428571,
+            "support": 10.0
+          },
+          "I02_TREND_DIRECTION": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "I03_CHANGE_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "I04_VALUE_SNAPSHOT": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 11.0
+          },
+          "I05_TIME_SERIES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "I06_COMPARISON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "I07_AGGREGATE_SUMMARY": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 2.0
+          },
+          "I08_RANKING_HOTSPOT": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8571428571428571,
+            "support": 7.0
+          },
+          "I09_DATA_COMPLETENESS": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "I10_ASSET_HEALTH": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 6.0
+          },
+          "I11_INVENTORY_DISCOVERY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "I11_REVIEW_LEVEL_CHECK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "I12_PROFILE_DEPTH_ANALYSIS": {
+            "precision": 0.625,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7142857142857143,
+            "support": 6.0
+          },
+          "accuracy": 0.8450704225352113,
+          "macro avg": {
+            "precision": 0.7859224109224109,
+            "recall": 0.7903513153513154,
+            "f1-score": 0.7824175824175824,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.8417626973965002,
+            "recall": 0.8450704225352113,
+            "f1-score": 0.8372233400402415,
+            "support": 71.0
+          }
+        }
+      },
+      "instrument_family": {
+        "accuracy": 0.8873239436619719,
+        "macro_f1": 0.7843452380952382,
+        "weighted_f1": 0.8911703554661301,
+        "classification_report": {
+          "crack_gauge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "extensometer": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "inclinometer": {
+            "precision": 0.8461538461538461,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.88,
+            "support": 12.0
+          },
+          "levelling_point": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9333333333333333,
+            "support": 15.0
+          },
+          "load_cell": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "mpx_profile": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "optical_target": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "other": {
+            "precision": 0.9333333333333333,
+            "recall": 0.8235294117647058,
+            "f1-score": 0.875,
+            "support": 17.0
+          },
+          "piezometer": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "tilt_meter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "vibration_sensor": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "water_quality_point": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "accuracy": 0.8873239436619719,
+          "macro avg": {
+            "precision": 0.7885683760683762,
+            "recall": 0.8061274509803922,
+            "f1-score": 0.7843452380952382,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.905218490429758,
+            "recall": 0.8873239436619719,
+            "f1-score": 0.8911703554661301,
+            "support": 71.0
+          }
+        }
+      },
+      "measurement_parameter": {
+        "accuracy": 0.9154929577464789,
+        "macro_f1": 0.8980158224197493,
+        "weighted_f1": 0.914409034854287,
+        "classification_report": {
+          "contaminant_concentration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "crack_width": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "groundwater_level": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "lateral_displacement": {
+            "precision": 0.8666666666666667,
+            "recall": 1.0,
+            "f1-score": 0.9285714285714286,
+            "support": 13.0
+          },
+          "load": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "noise_level": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "other": {
+            "precision": 0.9333333333333333,
+            "recall": 0.875,
+            "f1-score": 0.9032258064516129,
+            "support": 16.0
+          },
+          "ppv": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "settlement": {
+            "precision": 0.9130434782608695,
+            "recall": 0.9130434782608695,
+            "f1-score": 0.9130434782608695,
+            "support": 23.0
+          },
+          "settlement;lateral_displacement": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "tilt_angle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "accuracy": 0.9154929577464789,
+          "macro avg": {
+            "precision": 0.9284584980237155,
+            "recall": 0.9049736495388668,
+            "f1-score": 0.8980158224197493,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.9253521126760563,
+            "recall": 0.9154929577464789,
+            "f1-score": 0.914409034854287,
+            "support": 71.0
+          }
+        }
+      },
+      "threshold_type": {
+        "accuracy": 0.9436619718309859,
+        "macro_f1": 0.6348888888888888,
+        "weighted_f1": 0.932431924882629,
+        "classification_report": {
+          "aaa": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "alarm": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "alert": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "alert_alarm_threshold": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 2.0
+          },
+          "none": {
+            "precision": 0.953125,
+            "recall": 1.0,
+            "f1-score": 0.976,
+            "support": 61.0
+          },
+          "trigger": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "accuracy": 0.9436619718309859,
+          "macro avg": {
+            "precision": 0.7421875,
+            "recall": 0.5833333333333334,
+            "f1-score": 0.6348888888888888,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.9315580985915493,
+            "recall": 0.9436619718309859,
+            "f1-score": 0.932431924882629,
+            "support": 71.0
+          }
+        }
+      },
+      "time_scope": {
+        "accuracy": 0.6056338028169014,
+        "macro_f1": 0.3216174627745835,
+        "weighted_f1": 0.5543384143872524,
+        "classification_report": {
+          "current": {
+            "precision": 0.6470588235294118,
+            "recall": 0.9565217391304348,
+            "f1-score": 0.7719298245614035,
+            "support": 23.0
+          },
+          "historical": {
+            "precision": 0.625,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.5882352941176471,
+            "support": 9.0
+          },
+          "last_12_months": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "last_hour_or_day_or_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "last_month": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 1.0
+          },
+          "last_month_since_last_reading": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "last_piling_session": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "last_week": {
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "f1-score": 0.2857142857142857,
+            "support": 4.0
+          },
+          "latest": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1-score": 0.3333333333333333,
+            "support": 4.0
+          },
+          "past_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "recent": {
+            "precision": 0.6875,
+            "recall": 0.6470588235294118,
+            "f1-score": 0.6666666666666666,
+            "support": 17.0
+          },
+          "required_frequency": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "since_baseline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "this_month": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "this_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "this_week_vs_last_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.6056338028169014,
+          "macro avg": {
+            "precision": 0.3203890931372549,
+            "recall": 0.35369600738846263,
+            "f1-score": 0.3216174627745835,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.5332608395470864,
+            "recall": 0.6056338028169014,
+            "f1-score": 0.5543384143872524,
+            "support": 71.0
+          }
+        }
+      }
+    },
+    "test_metrics": {
+      "primary_intent": {
+        "accuracy": 0.8169014084507042,
+        "macro_f1": 0.7359140859140859,
+        "weighted_f1": 0.8179989025059448,
+        "classification_report": {
+          "I01_LIMIT_COMPLIANCE": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 8.0
+          },
+          "I02_TREND_DIRECTION": {
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.7272727272727273,
+            "support": 6.0
+          },
+          "I03_CHANGE_EVENT": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+          },
+          "I04_VALUE_SNAPSHOT": {
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9090909090909091,
+            "support": 11.0
+          },
+          "I05_TIME_SERIES": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 3.0
+          },
+          "I06_COMPARISON": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 4.0
+          },
+          "I07_AGGREGATE_SUMMARY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "I08_RANKING_HOTSPOT": {
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9090909090909091,
+            "support": 11.0
+          },
+          "I09_DATA_COMPLETENESS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "I10_ASSET_HEALTH": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "I11_INVENTORY_DISCOVERY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "I11_REVIEW_LEVEL_CHECK": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "I12_PROFILE_DEPTH_ANALYSIS": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1-score": 0.6,
+            "support": 5.0
+          },
+          "accuracy": 0.8169014084507042,
+          "macro avg": {
+            "precision": 0.7411421911421912,
+            "recall": 0.7437062937062937,
+            "f1-score": 0.7359140859140859,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.8258215962441314,
+            "recall": 0.8169014084507042,
+            "f1-score": 0.8179989025059448,
+            "support": 71.0
+          }
+        }
+      },
+      "instrument_family": {
+        "accuracy": 0.8309859154929577,
+        "macro_f1": 0.8123139599538671,
+        "weighted_f1": 0.8435867281607556,
+        "classification_report": {
+          "crack_gauge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "extensometer": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "inclinometer": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7142857142857143,
+            "support": 7.0
+          },
+          "levelling_point": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.8235294117647058,
+            "support": 9.0
+          },
+          "load_cell": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "mpx_profile": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "optical_target": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "other": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8695652173913043,
+            "f1-score": 0.851063829787234,
+            "support": 23.0
+          },
+          "piezometer": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "pressure_cell": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "strain_gauge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "tilt_meter": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "vibration_sensor": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "water_quality_point": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "accuracy": 0.8309859154929577,
+          "macro avg": {
+            "precision": 0.8278061224489797,
+            "recall": 0.8149462683624175,
+            "f1-score": 0.8123139599538671,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.8644366197183099,
+            "recall": 0.8309859154929577,
+            "f1-score": 0.8435867281607556,
+            "support": 71.0
+          }
+        }
+      },
+      "measurement_parameter": {
+        "accuracy": 0.8028169014084507,
+        "macro_f1": 0.8996558996558996,
+        "weighted_f1": 0.8017681848667765,
+        "classification_report": {
+          "contaminant_concentration": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "crack_width": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "groundwater_level": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "lateral_displacement": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6,
+            "support": 9.0
+          },
+          "load": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "noise_level": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "other": {
+            "precision": 0.7916666666666666,
+            "recall": 0.9047619047619048,
+            "f1-score": 0.8444444444444444,
+            "support": 21.0
+          },
+          "ppv": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "settlement": {
+            "precision": 0.75,
+            "recall": 0.7058823529411765,
+            "f1-score": 0.7272727272727273,
+            "support": 17.0
+          },
+          "settlement;lateral_displacement": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 6.0
+          },
+          "strain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "tilt_angle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "total_pressure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "accuracy": 0.8028169014084507,
+          "macro avg": {
+            "precision": 0.9297785547785546,
+            "recall": 0.886716224951519,
+            "f1-score": 0.8996558996558996,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.8209026888604353,
+            "recall": 0.8028169014084507,
+            "f1-score": 0.8017681848667765,
+            "support": 71.0
+          }
+        }
+      },
+      "threshold_type": {
+        "accuracy": 0.9295774647887324,
+        "macro_f1": 0.5543010752688172,
+        "weighted_f1": 0.9126457670755717,
+        "classification_report": {
+          "aaa": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "alert;alarm": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "alert_alarm_threshold": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "custom_numeric": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "limit": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "none": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1-score": 0.967741935483871,
+            "support": 60.0
+          },
+          "screening": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "trigger": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "accuracy": 0.9295774647887324,
+          "macro avg": {
+            "precision": 0.6171875,
+            "recall": 0.5208333333333333,
+            "f1-score": 0.5543010752688172,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.9049295774647887,
+            "recall": 0.9295774647887324,
+            "f1-score": 0.9126457670755717,
+            "support": 71.0
+          }
+        }
+      },
+      "time_scope": {
+        "accuracy": 0.5915492957746479,
+        "macro_f1": 0.27318530447441586,
+        "weighted_f1": 0.5678121199547631,
+        "classification_report": {
+          "all_time": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "current": {
+            "precision": 0.68,
+            "recall": 0.7727272727272727,
+            "f1-score": 0.723404255319149,
+            "support": 22.0
+          },
+          "historical": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1-score": 0.8181818181818182,
+            "support": 10.0
+          },
+          "last_24h_or_week_or_month": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "last_month": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "last_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "latest": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "past_24_hours": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "past_week": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "recent": {
+            "precision": 0.46153846153846156,
+            "recall": 0.5454545454545454,
+            "f1-score": 0.5,
+            "support": 11.0
+          },
+          "recent_3_points": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "required_frequency": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "since_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "since_monitoring_began": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "this_month": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "this_month_vs_last_month": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "this_week": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 4.0
+          },
+          "accuracy": 0.5915492957746479,
+          "macro avg": {
+            "precision": 0.28773755656108596,
+            "recall": 0.27053730583142344,
+            "f1-score": 0.27318530447441586,
+            "support": 71.0
+          },
+          "weighted avg": {
+            "precision": 0.5545106536655833,
+            "recall": 0.5915492957746479,
+            "f1-score": 0.5678121199547631,
+            "support": 71.0
+          }
+        }
+      }
+    }
+  },
+  "artifact_files": {
+    "main_model": "model_platform_context_primary.joblib",
+    "aux_models": [
+      "model_primary_intent.joblib",
+      "model_instrument_family.joblib",
+      "model_measurement_parameter.joblib",
+      "model_threshold_type.joblib",
+      "model_time_scope.joblib"
+    ],
+    "main_test_predictions": "test_predictions_platform_context_primary.csv",
+    "aux_test_predictions": "test_predictions_aux_targets.csv"
+  }
+}

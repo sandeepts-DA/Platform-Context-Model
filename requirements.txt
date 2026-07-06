@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
+openpyxl
+google-cloud-aiplatform
+google-cloud-storage>=3.0.0

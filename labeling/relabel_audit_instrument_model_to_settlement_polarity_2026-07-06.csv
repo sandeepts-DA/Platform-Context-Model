@@ -1,0 +1,19 @@
+﻿user_query,measurement_parameter,primary_intent,batch_theme,source_platform_contexts_from_combined,old_platform_context_primary,old_platform_context_secondary,new_platform_context_primary,new_platform_context_secondary
+Compare average settlement of Site ST09 & Tunnel this month.,settlement,I06_COMPARISON,broad_instrument_semantics,hierarchy|instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+Where has settlement been greatest on site?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,hierarchy|instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+Where is the maximum settlement during last week?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,hierarchy|instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+Where is the maximum settlement on site?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,hierarchy|instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+Calculate the average rate of differential increase (mm/day) this month vs last month,settlement,I06_COMPARISON,broad_instrument_semantics,instrument_model,instrument_model,settlement_polarity,settlement_polarity,
+Give me the most recent 3 differential settlement values (with timestamps) for 0007-LP,settlement,I05_TIME_SERIES,broad_instrument_semantics,instrument_model,instrument_model,settlement_polarity,settlement_polarity,
+Show me the latest data for all levels in extensometer at site A,settlement,I04_VALUE_SNAPSHOT,instrument_model_general,instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+What is the current settlement reading at 3mPD for extensometer ID EXT-001?,settlement,I04_VALUE_SNAPSHOT,instrument_model_general,instrument_model,instrument_model,,settlement_polarity,
+What is the current total settlement at levelling point 1270-TLP-01?,settlement,I04_VALUE_SNAPSHOT,instrument_model_general,instrument_model,instrument_model,,settlement_polarity,
+What is the greatest settlement on site at the moment?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+What is the greatest settlement rate over past week?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,settlement_polarity,settlement_polarity,
+What is the greatest settlement that has happened on site?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,hierarchy,settlement_polarity,hierarchy
+What is the latest total surface settlement at extensometer ST-12-02-MPX-02,settlement,I04_VALUE_SNAPSHOT,instrument_model_general,instrument_model,instrument_model,,settlement_polarity,
+What is the settlement rate (mm/month) at 1270-TLP-01 this quarter?,settlement,I07_AGGREGATE_SUMMARY,instrument_model_general,instrument_model,instrument_model,settlement_polarity,settlement_polarity,
+What was the maximum daily settlement rate in the past week across the site?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,settlement_polarity|hierarchy,settlement_polarity,hierarchy
+What was the maximum differential settlement recorded in the last week,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,settlement_polarity,settlement_polarity,
+Which 5 extensometers show the largest total settlement or heaving?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model|settlement_polarity,instrument_model,settlement_polarity,settlement_polarity,
+Which extensometer is showing the highest settlement rate across all sites?,settlement,I08_RANKING_HOTSPOT,instrument_model_general,instrument_model,instrument_model,settlement_polarity|hierarchy,settlement_polarity,hierarchy

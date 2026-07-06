@@ -1,0 +1,10 @@
+platform_context_primary,total_rows,train_rows,validation_rows,test_rows
+compound_instruments,50,34,7,9
+derived_instruments,50,36,7,7
+elapsed_time,53,37,8,8
+hierarchy,21,13,5,3
+inclinometers,43,32,6,5
+instrument_model,55,40,7,8
+review_levels,72,49,12,11
+settlement_polarity,84,57,13,14
+status,41,29,6,6
